@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact_20260624_225901_0584",
+  "content": "Python must be 3.10+ because of match statements",
+  "tags": [
+    "python",
+    "version"
+  ],
+  "created_at": "2026-06-24T22:59:01.058486",
+  "session_id": "",
+  "source": "agent",
+  "times_recalled": 5,
+  "importance": 1.2500000000000002
+}

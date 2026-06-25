@@ -1,0 +1,14 @@
+{
+  "fact_id": "fact_20260624_225637_5042",
+  "content": "user prefers Class-based Views over Function-based",
+  "tags": [
+    "python",
+    "django",
+    "preference"
+  ],
+  "created_at": "2026-06-24T22:56:37.504251",
+  "session_id": "",
+  "source": "agent",
+  "times_recalled": 8,
+  "importance": 1.4000000000000004
+}

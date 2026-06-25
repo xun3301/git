@@ -1,0 +1,15 @@
+{
+  "insight_id": "test_insight_1",
+  "session_id": "",
+  "created_at": "2026-06-01T00:00:00",
+  "task_pattern": "低频低成功率",
+  "winning_strategy": "差策略",
+  "pitfall": "",
+  "recovery": "",
+  "tags": [],
+  "success_rate": 0.1,
+  "times_used": 1,
+  "plan_subgoals": [],
+  "trajectory_summary": "",
+  "final_outcome": ""
+}

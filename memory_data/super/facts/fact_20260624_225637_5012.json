@@ -1,0 +1,14 @@
+{
+  "fact_id": "fact_20260624_225637_5012",
+  "content": "project uses pytest for testing: pytest tests/ -v",
+  "tags": [
+    "python",
+    "test",
+    "pytest"
+  ],
+  "created_at": "2026-06-24T22:56:37.501222",
+  "session_id": "",
+  "source": "agent",
+  "times_recalled": 10,
+  "importance": 1.5000000000000004
+}

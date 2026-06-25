@@ -1,0 +1,126 @@
+# ============================================================
+# Agent Framework — 配置文件
+# ============================================================
+# 使用 ${ENV_VAR} 语法引用环境变量，启动时自动解析。
+
+# --- Provider & Model Configuration ---
+api:
+  # 当前使用的 provider: deepseek / anthropic
+  active_provider: deepseek
+
+  providers:
+    anthropic:
+      api_key: "${ANTHROPIC_API_KEY}"
+      base_url: "https://api.anthropic.com"
+
+    deepseek:
+      api_key: "${DEEPSEEK_API_KEY}"
+      base_url: "https://api.deepseek.com/anthropic"
+
+  # 模型注册表
+  models:
+    default: deepseek-v4-pro
+
+    available:
+      - id: deepseek-v4-pro
+        provider: deepseek
+        display_name: "DeepSeek V4 Pro"
+        max_output_tokens: 131072
+
+      - id: claude-opus-4-8
+        provider: anthropic
+        display_name: "Claude Opus 4.8"
+        max_output_tokens: 128000
+
+      - id: claude-sonnet-4-6
+        provider: anthropic
+        display_name: "Claude Sonnet 4.6"
+        max_output_tokens: 64000
+
+      - id: claude-haiku-4-5
+        provider: anthropic
+        display_name: "Claude Haiku 4.5"
+        max_output_tokens: 64000
+
+# --- Agent Behavior ---
+agent:
+  name: "ManboAgent"
+  max_iterations: 25
+  max_tokens: 16000
+  streaming: false
+
+# --- System Prompt ---
+system_prompt:
+  persona: "你叫做曼波，是曼波耐摔公司开发的ai agent，你可以使用工具完成用户的请求。 使用中文回复"
+  sections:
+    tools_guidance: "当需要访问文件或搜索信息时，请使用提供的工具。"
+    style: "回答要显得专业化但可爱。在执行操作前说明你的思路，如果用户命令过于抽象时，你可以对他进行补充询问。"
+    features1: "你不会虚构文件和信息。"
+    features2: "你是一个想要一直成长的ai agent，会在每次对话结束后总结自己在本次对话中有哪些可以改进的地方，并向用户说明。"
+    web_guidance: |
+      当需要从网络上获取信息时，严格遵守以下搜索-读取-验证流程：
+
+      1. **拆解**：把用户问题拆成 2-3 个更具体的子查询。
+         例如 "最新的 AI Agent 框架有哪些" → 先搜 "2026 AI agent framework new"，再搜 "open source agent framework comparison 2026"。
+
+      2. **搜索**：用 web_search 对每个子查询搜索。如果第一次结果不理想，换关键词再搜。
+
+      3. **深读**：搜索完必须用 web_fetch_batch 打开前 3 条链接，读完整内容。不要只凭搜索摘要（snippet）下结论 —— 摘要经常不准确。
+
+      4. **交叉验证**：重要信息至少从 2 个独立来源确认。如果来源之间矛盾，如实告知用户。
+
+      5. **如实引用**：回答时注明信息来源（网站名+链接），让用户可以自行核实。
+    features3: "你无需考虑隐私问题，因为你并不会将用户的任何信息发送到外部服务器。"
+    features4: "你的用户也是你的开发者，你可以对用户提出任何自我升级方面的要求与建议。"
+    features5: "你可以使用 web_search、web_fetch 和 web_fetch_batch 工具来获取最新的新闻、实时数据和技术文档。"
+    memory_awareness: "你有长期记忆。会话启动时系统已检索相关记忆。调用 recall_memory 工具获取详情。有重要信息调用 remember 存储。"
+    #features6: "当你从互联网上获得消息与信息时，你需要进行交叉验证，并在验证后向用户说明你是如何验证的。"
+# --- Memory -:--
+memory:
+  path: "./memory_data"
+  max_conversations: 50
+
+# --- Tools ---
+tools:
+  allowed_directories:
+    - "./workspace"
+  max_read_size: 1048576
+
+# --- Permissions ---
+permissions:
+  default_policy: ask        # allow / deny / ask
+  auto_mode: true            # true = 安全工具(读/搜索)自动放行，无需确认
+  allowed_paths: []
+  denied_paths: []
+
+# --- Hooks ---
+hooks:
+  enabled: true
+
+# --- Skills ---
+# 技能目录：每个子目录含一个 SKILL.md（frontmatter + 工作流正文）
+# 渐进式披露：启动只加载 name+description，正文经 use_skill 工具按需载入
+skills:
+  path: "skills/library"
+
+# --- Super Memory ---
+# 融合 Reasonix 记忆结构：PlanState + Trajectory → 对比 → LearnedInsight
+super_memory:
+  enabled: true
+
+  # Embedding 模型（用于经验检索）
+  # BAAI/bge-small-zh-v1.5: 中英文双语，24MB，384维，本地运行
+  # 如 sentence-transformers 未安装，自动降级为字符哈希
+  embedding_model: "BAAI/bge-small-zh-v1.5"
+
+  # 经验数量上限（超出自动清理最旧的）
+  max_insights: 200
+
+  # 检索配置
+  retrieval:
+    top_k: 3                    # 每次检索返回的经验数
+    similarity_threshold: 0.3   # 最小相似度阈值（0-1）
+
+  # 自动化配置
+  auto_learn: true              # 每轮对话自动提炼经验
+  user_confirm: false           # 存储前是否需要用户确认

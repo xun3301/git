@@ -1,0 +1,13 @@
+{
+  "fact_id": "fact_20260625_005655_6773",
+  "content": "当前 workspace 目录是空的，且 main.py 不在 agent 可访问的路径范围内。",
+  "tags": [
+    "环境约束",
+    "已知问题"
+  ],
+  "created_at": "2026-06-25T00:56:55.677393",
+  "session_id": "",
+  "source": "auto-extract",
+  "times_recalled": 3,
+  "importance": 1.1500000000000001
+}

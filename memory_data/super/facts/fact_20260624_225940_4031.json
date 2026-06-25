@@ -1,0 +1,12 @@
+{
+  "fact_id": "fact_20260624_225940_4031",
+  "content": "API key lives in .env",
+  "tags": [
+    "env"
+  ],
+  "created_at": "2026-06-24T22:59:40.403141",
+  "session_id": "",
+  "source": "agent",
+  "times_recalled": 3,
+  "importance": 1.1500000000000001
+}

@@ -1,0 +1,11 @@
+# === 核心依赖（必需）===
+anthropic>=0.50.0
+pyyaml>=6.0
+requests>=2.28
+beautifulsoup4>=4.12
+
+# === 语义检索（可选，强烈推荐）===
+# 安装后超级记忆从"字面匹配"升级为"语义理解"
+# pip install sentence-transformers>=3.0
+# 不装也能用——自动降级为轻量字符哈希
+# sentence-transformers>=3.0
